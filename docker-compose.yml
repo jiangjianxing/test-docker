@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    develop:
+      watch:
+        # 同步源代码文件到容器
+        - path: ./app.js
+          action: sync
+          target: /app/app.js
+        # 当package.json变化时重新构建
+        - path: ./package.json
+          action: rebuild
+        # 同步其他可能变化的文件
+        - path: ./package-lock.json
+          action: rebuild
